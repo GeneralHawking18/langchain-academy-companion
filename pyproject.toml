@@ -1,7 +1,7 @@
 [project]
 name = "langchain-academy"
 version = "0.1.0"
-description = "Add your description here"
+description = "Study companion for LangChain Academy: course scraper, bilingual (EN/VI) transcript viewer and course notebooks"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

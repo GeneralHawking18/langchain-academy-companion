@@ -5,21 +5,29 @@ Uses cookies exported from browser to authenticate.
 """
 
 import json
+import os
 import re
 import asyncio
 from pathlib import Path
 from playwright.async_api import async_playwright
 
 # Paths
-# Paths
 BASE_DIR = Path(__file__).parent.parent
-COOKIES_FILE = BASE_DIR / "data" / "cookies.txt"
+# Browser-exported cookies (JSON array). Never commit this file: it holds your session.
+# Override the location with the ACADEMY_COOKIES_FILE env var (see .env.example).
+COOKIES_FILE = Path(os.environ.get("ACADEMY_COOKIES_FILE", BASE_DIR / "data" / "cookies.txt"))
 COURSE_URLS_FILE = BASE_DIR / "langgraph-docs" / "course_data.json" 
 OUTPUT_FILE = BASE_DIR / "langgraph-docs" / "transcript_url.json"
 
 
 def load_cookies():
     """Load cookies from JSON file and convert to Playwright format."""
+    if not COOKIES_FILE.exists():
+        raise SystemExit(
+            f"Cookies file not found: {COOKIES_FILE}\n"
+            "Export your academy.langchain.com cookies as JSON to that path, "
+            "or set ACADEMY_COOKIES_FILE."
+        )
     with open(COOKIES_FILE) as f:
         content = f.read().strip()
         if content.endswith('.'):

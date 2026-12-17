@@ -11,10 +11,11 @@ def slugify(text):
 import sys
 
 # Single data source - transcripts_vi only
-BASE_DIR = "/home/chung/workspaces/study/langchain-academy/langgraph-docs"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.join(REPO_ROOT, "langgraph-docs")
 DATA_DIR = os.path.join(BASE_DIR, "transcripts_vi")
 # Default to frontend if not specified
-OUTPUT_FILE = sys.argv[1] if len(sys.argv) > 1 else "/home/chung/workspaces/study/langchain-academy/frontend/public/course_data.json"
+OUTPUT_FILE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO_ROOT, "frontend", "public", "course_data.json")
 
 def generate():
     if not os.path.exists(os.path.join(DATA_DIR, "index.json")):

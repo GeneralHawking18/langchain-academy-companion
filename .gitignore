@@ -1,15 +1,46 @@
-# Python-generated files
+# --- Python ---
 __pycache__/
 *.py[oc]
 build/
 dist/
 wheels/
 *.egg-info
-
-# Virtual environments
 .venv
-**/node_modules
-**.json
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
 
+# --- Node / frontends ---
+**/node_modules/
+**/dist/
+**/.vite/
+npm-debug.log*
+*.local
 
-.env*
+# --- Secrets: env files, cookies, browser sessions ---
+.env
+.env.*
+!.env.example
+cookies*
+*.cookies
+data/cookies*
+storage_state*.json
+
+# --- Scraped / generated course data (personal, copyrighted course content) ---
+langgraph-docs/
+frontend/public/course_data.json
+frontend-vue/public/course_data.json
+dom.xml
+*.dom.xml
+
+# --- LangGraph dev server / notebook runtime state ---
+**/.langgraph_api/
+**/state_db/
+
+# --- OS / editors ---
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+.claude/

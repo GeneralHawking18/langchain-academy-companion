@@ -2,10 +2,13 @@ import re
 import os
 import json
 
+# Repo root (this file lives in src/)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 def extract_urls_to_json():
-    file_path = '/home/chung/workspaces/study/langchain-academy/langgraph-docs/dom.xml'
+    file_path = os.path.join(BASE_DIR, 'langgraph-docs', 'dom.xml')
     base_url = 'https://academy.langchain.com'
-    output_path = '/home/chung/workspaces/study/langchain-academy/langgraph-docs/course_data.json'
+    output_path = os.path.join(BASE_DIR, 'langgraph-docs', 'course_data.json')
     
     if not os.path.exists(file_path):
         print(f"File not found: {file_path}")
